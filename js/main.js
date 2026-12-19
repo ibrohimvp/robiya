@@ -145,7 +145,6 @@ function label() {
   const t = $('title');
   t.querySelector('h1').textContent = current.name; t.querySelector('p').textContent = current.latin;
   if (!calm) { t.classList.remove('swap'); void t.offsetWidth; t.classList.add('swap'); }
-  document.title = `${current.name} · Dither gullar`;
   canvas.setAttribute('aria-label', `Aylanib turgan, nuqtalardan iborat 3D gul: ${current.name}`);
 }
 
