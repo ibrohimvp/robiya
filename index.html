@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Dither gullar</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family: "Instrument Serif"; src: url(fonts/instrumentserif.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrainsmono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+:root { --ink: #efe6e9; --dim: #a89da2; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: var(--ink); font-family: "Instrument Serif", Georgia, serif; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#stage:active { cursor: grabbing; }
+
+#title { position: fixed; left: max(28px, env(safe-area-inset-left)); top: max(22px, env(safe-area-inset-top)); pointer-events: none; }
+#title h1 { margin: 0; font-weight: 400; font-size: clamp(38px, 5vw, 64px); line-height: 1; }
+#title p { margin: 6px 0 0; font-size: 18px; line-height: 1.2; color: var(--dim); }
+#title.swap { animation: settle 1.1s cubic-bezier(.2, .7, .2, 1); }
+@keyframes settle { from { opacity: 0; filter: blur(9px); } }
+
+#dock {
+  position: fixed; left: 0; right: 0; bottom: 0; padding-bottom: max(18px, env(safe-area-inset-bottom)); pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, .85), rgba(0, 0, 0, 0));
+}
+#dock p { margin: 22px 16px 0; text-align: center; font: 400 12px/1.5 "JetBrains Mono", ui-monospace, Consolas, monospace; color: var(--dim); }
+#picker {
+  display: flex; justify-content: safe center; gap: 4px; pointer-events: auto;
+  padding: 10px max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+#picker::-webkit-scrollbar { display: none; }
+#picker button {
+  flex: none; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 10px; background: none; color: var(--dim);
+  font: inherit; font-size: 21px; line-height: 1.2; cursor: pointer; transition: color .4s;
+}
+#picker button:hover, #picker button[aria-pressed="true"] { color: var(--ink); }
+#picker button[aria-pressed="true"] { text-shadow: 0 0 18px rgba(255, 235, 240, .65); }
+#picker button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+#note { position: fixed; inset: 0; margin: auto; width: min(30ch, 84vw); height: fit-content; text-align: center; font-size: 22px; line-height: 1.35; }
+@media (max-width: 720px) { #picker { justify-content: flex-start; } }
+@media (max-height: 480px) { #title h1 { font-size: 32px; } #picker button { font-size: 18px; } }
+</style>
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="Nuqtalardan iborat 3D gul"></canvas>
+<header id="title"><h1></h1><p></p></header>
+<footer id="dock">
+  <nav id="picker" aria-label="Gul tanlash"></nav>
+  <p lang="en">Made with love, especially for Robiya</p>
+</footer>
+<p id="note" hidden></p>
+<script>
+  // Fayl to'g'ridan-to'g'ri ochilsa yoki brauzer eski bo'lsa, sababini aytamiz
+  (function () {
+    var n = document.getElementById('note'), t = '';
+    if (location.protocol === 'file:') t = 'Sahifani “Boshlash.bat” fayli orqali oching.';
+    else if (!document.createElement('canvas').getContext('webgl2')) t = 'Brauzeringiz 3D grafikani qo‘llamaydi. Chrome, Edge yoki Firefox’ning yangi versiyasida oching.';
+    if (t) { n.textContent = t; n.hidden = false; }
+  })();
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
